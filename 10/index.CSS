@@ -1,0 +1,37 @@
+body {color: rgb(255, 0, 255); background: black;}
+ul > ul > li {
+    color: white;
+}
+ul > ul > ul > li {
+    color: rgb(0, 255, 191);
+}
+#IDtest{ 
+    background: white;
+}
+.Ptest{
+    color: red;
+}
+[class]{
+    text-align:center;
+}
+div > li {
+    color: black;
+}
+h2 > a::first-line {
+    color: red;
+}
+a::after {
+    content: "(王維《相思》)"; color: aqua;
+}
+a:link {
+    color: white;
+}
+a:visited {
+    color: blue;
+}
+photo{
+    opacity: 0.1;
+}
+* {
+    font-family:Times New Roman, Microsoft jhengHei UI , 微軟正黑體;
+}
