@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- saved from url=(0102)https://elearning.nkust.edu.tw/base/10001/course/10154621/content/CH09_CH10_CSS_Complete_Demo.html#box -->
+<html lang="zh-Hant"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CH09–CH10 CSS 整合示範｜校園海洋科技日</title>
+<style>
+/* ===== 共用外觀（CH07、CH08 複習） ===== */
+body { margin: 0; padding-bottom: 85px; font-family: Arial, "Microsoft JhengHei", sans-serif; color: #18354b; background-color: #edf4f8; line-height: 1.65; }
+header { padding: 32px 20px; text-align: center; color: white; background: linear-gradient(to right, #153f60, #197e92); }
+header h1 { margin: 0; }
+nav { background-color: #d6e9ef; padding: 12px; text-align: center; }
+nav a { display: inline-block; color: #153f60; padding: 6px 12px; }
+nav a:hover { background-color: white; }
+main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+section { background-color: white; margin-bottom: 22px; padding: 22px; border-radius: 12px; }
+h2 { border-left: 5px solid #197e92; padding-left: 10px; margin-top: 0; }
+h3 { margin-bottom: 6px; }
+.hint { color: #385568; background-color: #eef6fa; padding: 8px 12px; }
+code { color: #155b75; overflow-wrap: anywhere; }
+.sample { display: inline-block; vertical-align: top; width: 245px; max-width: 100%; margin: 8px 12px 12px 0; }
+.sample strong { display: block; margin-bottom: 5px; }
+.demo-area { background-color: #e5edf2; padding: 8px; border: 1px dashed #92aab9; }
+footer { text-align: center; padding: 12px; }
+
+/* ===== CH09：9-1～9-4 盒模型、邊界、留白、框線 ===== */
+.card { width: 200px; max-width: 70%; margin: 20px; padding: 20px; background-color: #d4eef7;   /*margin 邊界 padding 留白*/
+    border-width: 40px; border-style: inset  ; border-color: #247a9a; border-radius: 120px;       /*border 框線*/
+    box-shadow: 4px 4px 80px #b2c7d1; }
+.card p { margin: 0; background-color: white; }
+.border-dashed { border: 3px dashed #247a9a; padding: 10px; }
+.border-double { border: 5px double #247a9a; padding: 10px; }
+/* 9-5：寬高、box-sizing、最小與最大尺寸、overflow */
+.flex-size { width: 80%; min-width: 120px; max-width: 450px; min-height: 45px; max-height: 110px; background-color: #d4eef7; padding: 8px; overflow: auto; }
+
+/* 9-6-2、9-6-3：定位與四方向位移 */
+.stage { position: relative; height: 140px; background-color: #e5edf2; border: 1px dashed #92aab9; padding: 10px; }
+.position-item { background-color: #b5dfe9; border: 1px solid #247a9a; padding: 4px 8px; }
+.static-item { position: static; top: 20px; } /* static 不受 top 影響 */
+.relative-item { position: relative; top: 120px; left: 200px; background-color: #f8dc9a; }
+.absolute-item { position: absolute; right: 0px; bottom: 0px; background-color: #f8dc9a; }
+.fixed-link { position: fixed; right: 14px; bottom: 14px; z-index: 20; background-color: #153f60; color: white; border-radius: 6px; padding: 9px 14px; text-decoration: none; }
+/* 9-6-5：z-index；兩個定位元素重疊 */
+.layer-area { position: relative; height: 120px; background-color: #edf4f8; }
+.layer-a { position: absolute; top: 10px; left: 12px; width: 115px; height: 65px; background-color: #83c4df; z-index: 2; padding: 5px; }
+.layer-b { position: absolute; top: 35px; left: 65px; width: 115px; height: 65px; background-color: #f5c968; z-index: 1; padding: 5px; }
+/* 9-6-6：visibility；9-6-7 box-shadow 已於 .card 示範 */
+.visible-box { background-color: #b5dfe9; padding: 5px; margin: 4px 0; }
+.hide-visibility { visibility: hidden; }
+</style>
+</head>
+<body id="top">
+<header><h1>校園海洋科技日</h1><p>CH09 Box Model 與定位 × CH10 背景、漸層與表格</p></header>
+<nav><a href="https://elearning.nkust.edu.tw/base/10001/course/10154621/content/CH09_CH10_CSS_Complete_Demo.html#box">盒模型</a><a href="https://elearning.nkust.edu.tw/base/10001/course/10154621/content/CH09_CH10_CSS_Complete_Demo.html#display">顯示與定位</a><a href="https://elearning.nkust.edu.tw/base/10001/course/10154621/content/CH09_CH10_CSS_Complete_Demo.html#background">背景與漸層</a><a href="https://elearning.nkust.edu.tw/base/10001/course/10154621/content/CH09_CH10_CSS_Complete_Demo.html#schedule">活動表格</a></nav>
+<main>
+<p class="hint">教師操作方式：用瀏覽器開啟本檔，再以 VS Code 開啟原始碼。每次改一個 CSS 值、存檔、重新整理，觀察畫面差異。所有 CSS 都在 head 的 style 裡；不需要 JavaScript 或外部檔案。</p>
+<section id="box">
+<h2>01｜CH09 盒模型與尺寸（9-1～9-5）</h2>
+<div class="demo-area"><div class="card"><p>海洋科技展示<br>這塊白色是內容區。</p></div></div>
+
+<h3>min/max width、height</h3><div class="flex-size">我的寬度是父容器的 80%，最窄 120px、最寬 450px；高度至少 45px、最多 110px。縮小瀏覽器視窗觀察變化。</div>
+</section>
+<section id="display"><h2>02｜CH09 顯示與定位（9-6）</h2>
+<h3>position：位置由誰決定？</h3>
+<div class="sample"><strong>static（正常排版）</strong><div class="stage"><div class="position-item static-item">top:20px 不生效</div><p>下一段文字</p></div></div>
+<div class="sample"><strong>relative（原位偏移）</strong><div class="stage"><div class="position-item relative-item">下 12px、右 20px</div><p>下一段仍按原位排列</p></div></div>
+<div class="sample"><strong>absolute（容器定位）</strong><div class="stage"><p>正常文字排列</p><span class="position-item absolute-item">右下角標籤</span></div></div>
+<p class="hint">右下角「回到頂端」是 fixed。捲動網頁它仍留在視窗右下角。absolute 的父容器設 position: relative；試改 right、bottom、top、left。</p>
+<h3>z-index：誰在上面？</h3><div class="layer-area"><div class="layer-a">A：z-index 1</div><div class="layer-b">B：z-index 2</div></div><p>將 A 的 z-index 改成 3，就會蓋住 B（兩者在相同的堆疊情境中）。</p>
+<h3>visibility vs. display: none</h3>
+<div class="sample"><strong>visibility: hidden</strong><div class="demo-area"><div class="visible-box">第一列</div><div class="visible-box hide-visibility">第二列</div><div class="visible-box">第三列（留下空位）</div></div></div>
+<div class="sample"><strong>display: none</strong><div class="demo-area"><div class="visible-box">第一列</div><div class="visible-box hide-display">第二列</div><div class="visible-box">第三列（往上補位）</div></div></div>
+</section>
+</main><footer>CSS 教學示範｜所有活動資料皆為虛構示例</footer><a class="fixed-link" href="https://elearning.nkust.edu.tw/base/10001/course/10154621/content/CH09_CH10_CSS_Complete_Demo.html#top">↑ 回到頂端</a>
+</body></html>
